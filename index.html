@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1b3d" />
+  <title>PPG 심박 측정기</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>PPG 심박 측정기</h1>
+    <p class="subtitle">손가락을 후면 카메라에 대고 측정하세요</p>
+  </header>
+
+  <main>
+    <!-- 측정 결과 카드 -->
+    <section class="results">
+      <div class="metric">
+        <span class="value" id="bpmValue">--</span>
+        <span class="unit">BPM</span>
+        <span class="label">심박수</span>
+      </div>
+      <div class="metric">
+        <span class="value" id="hrvValue">--</span>
+        <span class="unit">ms</span>
+        <span class="label">HRV (RMSSD)</span>
+      </div>
+    </section>
+
+    <!-- 신호 품질 / 안내 -->
+    <p class="status" id="status">"측정 시작"을 누르고 카메라 권한을 허용하세요.</p>
+
+    <!-- 실시간 PPG 파형 -->
+    <canvas id="waveform" width="600" height="160"></canvas>
+
+    <!-- 컨트롤 -->
+    <div class="controls">
+      <button id="startBtn">측정 시작</button>
+      <button id="stopBtn" disabled>정지</button>
+    </div>
+
+    <!-- 카메라 프리뷰 (작게) -->
+    <video id="video" playsinline muted></video>
+    <canvas id="sampler" width="100" height="100" hidden></canvas>
+  </main>
+
+  <footer>
+    <p>⚠️ 교육용 데모입니다. 의료 진단 목적으로 사용하지 마세요.</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

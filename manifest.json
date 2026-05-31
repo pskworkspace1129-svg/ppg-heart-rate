@@ -1,0 +1,14 @@
+{
+  "name": "PPG 심박 측정기",
+  "short_name": "심박측정",
+  "description": "스마트폰 카메라로 심박수와 HRV를 측정하는 교육용 PWA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1226",
+  "theme_color": "#0f1b3d",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
